@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$HOME/.claude/hooks/md-no-em-dash.sh\"",
+            "if": "Edit(**/*.md)",
+            "timeout": 10,
+            "statusMessage": "엠대시 검사"
+          },
+          {
+            "type": "command",
+            "command": "sh \"$HOME/.claude/hooks/md-no-em-dash.sh\"",
+            "if": "Write(**/*.md)",
+            "timeout": 10,
+            "statusMessage": "엠대시 검사"
+          }
+        ]
+      }
+    ]
+  }
+}
