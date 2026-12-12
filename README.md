@@ -8,7 +8,7 @@ Claude Code 개인 설정 저장소의 2.0 버전이다. [pstack](https://github
 
 ```
 claude-sync (v2.0)
-├── CLAUDE.md                  # 최소한만: 답변 언어, "개발 작업은 mode 스킬로" 한 줄
+├── CLAUDE.md                  # 최소한만: 답변 언어, "개발 작업은 dev-mode 스킬로" 한 줄
 ├── settings.json              # 권한, 훅 등록
 ├── .gitignore
 ├── hooks/
