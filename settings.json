@@ -19,6 +19,17 @@
             "statusMessage": "엠대시 검사"
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$HOME/.claude/hooks/push-guard.sh\"",
+            "timeout": 10,
+            "statusMessage": "push 대상 검사"
+          }
+        ]
       }
     ]
   }

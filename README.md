@@ -53,6 +53,10 @@ claude-sync (v2.0)
 
 - worktree를 만들 때 브랜치에 upstream을 잡지 않는다(`--no-track`). 첫 push는 `git push -u origin <같은 이름>`으로 한다.
 - `hooks/push-guard.sh`는 현재 브랜치 이름과 push 대상 브랜치 이름이 다르면 push를 막는다. base 브랜치(develop 등)를 upstream으로 둔 worktree에서 push해 base 브랜치에 들어가는 사고를 막기 위한 것이다. 개인 저장소에서 main에 직접 push하는 경우는 이름이 같으므로 막지 않는다.
+  - 대상 브랜치는 refspec이 있으면 그 대상(`HEAD:develop`이면 develop), 없으면 현재 브랜치의 upstream으로 정한다.
+  - 대상 브랜치 이름이 현재 브랜치와 다르면 차단한다.
+  - 삭제 push(`--delete`, `-d`, `:<branch>`)와 태그 push는 통과시킨다.
+  - force push(`--force`, `-f`, `--force-with-lease`, `+<refspec>`)와 detached HEAD는 확인 창을 띄운다. 한 명령에 `git push`가 둘 이상이거나 명령을 해석하지 못해도 확인 창을 띄운다.
 
 ## finishing-work ("done 처리해줘")
 
