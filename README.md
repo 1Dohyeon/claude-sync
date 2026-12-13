@@ -4,7 +4,7 @@ Claude Code 개인 설정 저장소의 2.0 버전이다. [pstack](https://github
 
 ## 구조
 
-진입점 스킬 하나가 작업 종류를 판단해 playbook을 고르고, playbook이 필요할 때 도구 스킬과 원칙을 읽는다.
+진입점 스킬 하나가 작업 종류를 판단해 playbook을 고르고, playbook이 필요할 때 도구 스킬을 읽는다.
 
 ```
 claude-sync (v2.0)
@@ -28,15 +28,17 @@ claude-sync (v2.0)
     │       ├── starting-work.md     # worktree 만들기, base 브랜치를 묻고 추천
     │       ├── task-analysis.md     # 노션 등 task 링크 분석, 규모 판단, 계획 문서
     │       ├── planning-with-dev.md # 기획과 개발을 함께 하는 작업
-    │       ├── feature.md
-    │       ├── bug-fix.md
+    │       ├── feature.md           # 영향 추적, 데이터 형태, 병렬화 체크포인트, 검증
+    │       ├── bug-fix.md           # 재현, 원인 이분 탐색, 회귀 테스트, focused-fix 예외
     │       ├── refactoring.md
     │       ├── investigation.md
     │       ├── opening-a-pr.md      # PR 대상 브랜치 확인, PR 본문, push
     │       ├── pr-followup.md       # 리뷰 코멘트, CI 대응
     │       └── finishing-work.md    # "done 처리해줘": plans done 처리, worktree 정리
-    ├── how/ why/ architect/ tdd/ interrogate/ ...   # 도구 스킬
-    └── principle-*/                                  # 원칙
+    ├── how/                   # 코드가 어떻게 동작하는지 설명
+    ├── why/                   # 커밋과 PR 기록으로 왜 그렇게 되었는지 답함
+    ├── architect/             # 코드 전에 타입, 시그니처, 모듈 경계를 잡음
+    └── tdd/                   # 실패하는 테스트 먼저, RED와 GREEN 확인
 ```
 
 - git 작업(worktree, push, PR)은 별도 스킬로 두지 않고 `starting-work`, `opening-a-pr`, `finishing-work` playbook에 넣는다. 작업 playbook이 시작과 끝에서 이 playbook들을 부른다.
