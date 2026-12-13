@@ -22,6 +22,7 @@ claude-sync
 │   └── worker.md              # 구현을 맡는 서브에이전트
 ├── mods/
 │   └── context-band/          # 컨텍스트 사용량 막대 mod
+├── templates/                 # 계획 문서 틀: requirements.md, design.md, tasks.md
 └── skills/
     ├── dev-mode/              # 진입점
     │   ├── SKILL.md           # 작업 종류 판단, playbook 선택, 자율성 규칙
