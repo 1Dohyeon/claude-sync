@@ -1,13 +1,11 @@
 # claude-sync v2.0
 
-Claude Code 개인 설정 저장소의 2.0 버전이다. [pstack](https://github.com/cursor/plugins/tree/main/pstack)(Claude 포팅: [pstack-claude](https://github.com/michael-denyer/pstack-claude))의 구조를 참고해 처음부터 다시 만들었다. 플러그인으로 설치하지 않고, 필요한 부분만 개인 스킬로 옮겼다.
-
 ## 구조
 
 진입점 스킬 하나가 작업 종류를 판단해 playbook을 고르고, playbook이 필요할 때 도구 스킬을 읽는다.
 
 ```
-claude-sync (v2.0)
+claude-sync
 ├── CLAUDE.md                  # 최소한만: 답변 언어, "개발 작업은 dev-mode 스킬로" 한 줄
 ├── settings.json              # 권한, 훅 등록
 ├── .gitignore
