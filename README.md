@@ -71,7 +71,7 @@ claude-sync (v2.0)
    - PR이 올라가 있다(열림 또는 머지).
    - skip-worktree, assume-unchanged 파일, stash, 멈춘 rebase나 merge가 없다.
    - 다른 곳에 없을 수 있는 ignored 파일(`.env` 등)이 없다. 메인 클론을 가리키는 심링크는 괜찮다.
-   - reflog에만 있는 커밋이 없고, worktree가 잠겨 있지 않다.
+   - worktree가 잠겨 있지 않다.
 5. worktree와 로컬 브랜치를 지운 뒤, 원격 브랜치도 지울지 사용자에게 yes 또는 no로 묻는다. PR이 열려 있으면 원격 브랜치를 지울 때 PR이 닫힌다는 점을 질문에 함께 적는다. yes면 지우고, no면 남긴다.
 6. 조건에 걸리면 worktree는 남기고 plans만 처리한다. 커밋이나 push로 우회하지 않는다.
 7. 옮긴 경로, 지운 worktree와 브랜치, 남겨 둔 것과 그 이유를 보고한다.

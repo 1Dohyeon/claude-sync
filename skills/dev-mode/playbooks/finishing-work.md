@@ -32,7 +32,6 @@ git -C <dir> ls-files -v
 git -C <dir> stash list
 git -C <dir> rev-parse --git-path rebase-merge --git-path rebase-apply --git-path MERGE_HEAD
 git -C <dir> status --porcelain --ignored=matching
-git -C <dir> log --oneline $(git -C <dir> reflog --format=%H HEAD) --not --branches --tags --remotes
 git -C <main> worktree list --porcelain
 ```
 
@@ -40,7 +39,6 @@ git -C <main> worktree list --porcelain
 - stash와 멈춘 rebase, merge: `stash list`의 항목, 그리고 `rev-parse --git-path`가 가리킨 경로(`rebase-merge`, `rebase-apply`, `MERGE_HEAD`) 가운데 실제로 있는 것이다. 멈춘 `rebase --autostash`나 `merge --autostash`가 둔 변경은 `git status`에 나오지 않는다.
 - 다른 곳에 없을 수 있는 ignored 파일: `--ignored=matching`의 `!!` 줄 가운데 빌드·캐시 폴더(`node_modules/`, `dist/`, `.venv/` 등)를 뺀 것이다(`.env`, `.claude/settings.local.json` 등).
   - [starting-work](starting-work.md)가 메인 클론 파일을 가리키는 심링크로 만든 env 파일은 잃는 것이 아니다. `ls -l`로 심링크인지 본다.
-- 어떤 브랜치, 태그, 원격에도 없고 reflog에만 있는 커밋: detached HEAD에서 만든 커밋, amend나 rebase 전의 커밋 등이다. `log ... --not --branches --tags --remotes`에 나온 줄이다.
 - 잠긴 worktree: `worktree list --porcelain`에서 `<dir>` 항목에 `locked` 줄이 있다. 다른 도구나 에이전트가 쓰고 있다는 뜻이다.
 
 ## 3. 계획 문서를 done으로 옮긴다
@@ -70,7 +68,6 @@ git -C "$PLANS_PATH" push
 - skip-worktree, assume-unchanged 파일이 없다.
 - stash가 없고, 멈춘 rebase나 merge가 없다.
 - 다른 곳에 없을 수 있는 ignored 파일이 없다(메인 클론을 가리키는 심링크는 괜찮다).
-- reflog에만 있는 커밋이 없다.
 - worktree가 잠겨 있지 않다.
 
 ### 조건을 모두 만족하면
