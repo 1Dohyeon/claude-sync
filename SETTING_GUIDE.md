@@ -8,13 +8,13 @@ Claude가 읽고 그대로 실행하는 세팅 절차. 사용자가 저장소 �
 
 ## 연결 대상
 
-| `~/.claude/`                            | 대상                                           |
-| --------------------------------------- | ---------------------------------------------- |
-| `agents/` `hooks/` `rules/` `skills/`   | 저장소의 동명 디렉터리                         |
-| `CLAUDE.md` `settings.json`             | 저장소의 동명 파일                             |
-| `CLAUDE.local.md` `settings.local.json` | 저장소의 동명 파일 (gitignore, 3단계에서 생성) |
+| `~/.claude/`                                  | 대상                                           |
+| --------------------------------------------- | ---------------------------------------------- |
+| `agents/` `hooks/` `mods/` `rules/` `skills/` | 저장소의 동명 디렉터리                         |
+| `CLAUDE.md` `settings.json`                   | 저장소의 동명 파일                             |
+| `CLAUDE.local.md` `settings.local.json`       | 저장소의 동명 파일 (gitignore, 3단계에서 생성) |
 
-v1.0에 있던 `commands/` `mods/` `output-styles/` `templates/`는 v2.0에서 없앴다. v1.0으로 세팅했던 기기에는 이 항목들이 `$SYNC`의 사라진 폴더를 가리키는 끊어진 심링크로 남는다. 2단계에서 정리한다.
+v1.0에 있던 `commands/` `output-styles/` `templates/`는 v2.0에서 없앴다. v1.0으로 세팅했던 기기에는 이 항목들이 `$SYNC`의 사라진 폴더를 가리키는 끊어진 심링크로 남는다. 2단계에서 정리한다.
 
 건드리지 않음: `sessions/` `projects/` `plugins/` `history.jsonl` `.credentials.json`
 
@@ -97,7 +97,7 @@ ls -l "$HOME/.claude"
 
 ### v1.0이 남긴 링크
 
-「연결 대상」에 없는 `commands` `mods` `output-styles` `templates`가 `$SYNC` 아래를 가리키는 심링크로 남아 있으면 v1.0의 흔적이다. 가리키는 폴더가 v2.0에 없으므로 끊어진 링크다. 이 항목들도 백업 대상에 넣어 4단계에서 `~/claude-backup/`으로 옮긴다. 옮긴 뒤 다시 링크하지 않는다.
+「연결 대상」에 없는 `commands` `output-styles` `templates`가 `$SYNC` 아래를 가리키는 심링크로 남아 있으면 v1.0의 흔적이다. 가리키는 폴더가 v2.0에 없으므로 끊어진 링크다. 이 항목들도 백업 대상에 넣어 4단계에서 `~/claude-backup/`으로 옮긴다. 옮긴 뒤 다시 링크하지 않는다.
 
 `$SYNC`가 아닌 다른 곳을 가리키거나 실제 폴더이면 v1.0의 흔적이 아니므로 건드리지 않는다.
 
@@ -147,11 +147,12 @@ stat "$HOME/.claude/_symlink_test"
 rm -f "$HOME/.claude/_symlink_test"
 ```
 
-통과하면 개별 명령 8개 실행:
+통과하면 개별 명령 9개 실행:
 
 ```sh
 MSYS=winsymlinks:nativestrict ln -sfn "$SYNC/agents" "$HOME/.claude/agents"
 MSYS=winsymlinks:nativestrict ln -sfn "$SYNC/hooks" "$HOME/.claude/hooks"
+MSYS=winsymlinks:nativestrict ln -sfn "$SYNC/mods" "$HOME/.claude/mods"
 MSYS=winsymlinks:nativestrict ln -sfn "$SYNC/rules" "$HOME/.claude/rules"
 MSYS=winsymlinks:nativestrict ln -sfn "$SYNC/skills" "$HOME/.claude/skills"
 MSYS=winsymlinks:nativestrict ln -sfn "$SYNC/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
@@ -165,6 +166,7 @@ MSYS=winsymlinks:nativestrict ln -sfn "$SYNC/settings.local.json" "$HOME/.claude
 ```sh
 ln -sfn "$SYNC/agents" "$HOME/.claude/agents"
 ln -sfn "$SYNC/hooks" "$HOME/.claude/hooks"
+ln -sfn "$SYNC/mods" "$HOME/.claude/mods"
 ln -sfn "$SYNC/rules" "$HOME/.claude/rules"
 ln -sfn "$SYNC/skills" "$HOME/.claude/skills"
 ln -sfn "$SYNC/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
@@ -179,7 +181,7 @@ ln -sfn "$SYNC/settings.local.json" "$HOME/.claude/settings.local.json"
 ls -l "$HOME/.claude"
 ```
 
-「연결 대상」의 8개 항목이 모두 `->` 화살표로 보여야 한다. 2단계에서 건너뛰기로 한 항목이 있으면 그 개수만큼 빠진다. `backups/` `cache/` `sessions/` 같은 런타임 항목이 함께 찍히는 것은 정상이며, 세는 대상이 아니다. Windows에서 화살표 없이 일반 파일/디렉터리면 4단계 권한 확인부터 재실행.
+「연결 대상」의 9개 항목이 모두 `->` 화살표로 보여야 한다. 2단계에서 건너뛰기로 한 항목이 있으면 그 개수만큼 빠진다. `backups/` `cache/` `sessions/` 같은 런타임 항목이 함께 찍히는 것은 정상이며, 세는 대상이 아니다. Windows에서 화살표 없이 일반 파일/디렉터리면 4단계 권한 확인부터 재실행.
 
 ```sh
 find "$HOME/.claude" -maxdepth 1 -type l -exec test ! -e {} \; -print
@@ -203,4 +205,4 @@ find "$HOME/.claude" -maxdepth 1 -type l -exec test ! -e {} \; -print
 
 - 4단계 시점 승인 프롬프트는 정상 (settings.json 연결 전이라 allowlist 없음)
 - `deny`로 명령이 막히면 우회하지 말고 중단, 안내: `mv ~/.claude/settings.json ~/.claude/settings.json.before-sync`
-- `git clean -dfx`는 `CLAUDE.local.md`·`settings.local.json`을 지움
+- `git clean -dfx`는 `CLAUDE.local.md`·`settings.local.json`을 지움. `mods/*/.claude-plugin/types/`와 `skills/synced/`도 함께 지워짐

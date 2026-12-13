@@ -20,6 +20,8 @@ claude-sync
 │   └── ts/                    # *.ts, *.tsx, *.js, *.jsx를 다룰 때만 로드
 ├── agents/
 │   └── worker.md              # 구현을 맡는 서브에이전트
+├── mods/
+│   └── context-band/          # 컨텍스트 사용량 막대 mod
 └── skills/
     ├── dev-mode/              # 진입점
     │   ├── SKILL.md           # 작업 종류 판단, playbook 선택, 자율성 규칙
