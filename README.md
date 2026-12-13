@@ -7,11 +7,13 @@
 ```
 claude-sync
 ├── CLAUDE.md                  # 최소한만: 답변 언어, "개발 작업은 dev-mode 스킬로" 한 줄
-├── settings.json              # 권한, 훅 등록
+├── settings.json              # 권한, 훅 등록(PreToolUse, SessionEnd)
 ├── .gitignore
 ├── hooks/
 │   ├── push-guard.sh          # 현재 브랜치와 push 대상 브랜치 이름이 다르면 차단
-│   └── md-no-em-dash.sh       # md 파일에 엠대시를 쓰지 못하게 차단
+│   ├── md-no-em-dash.sh       # md 파일에 엠대시를 쓰지 못하게 차단
+│   ├── save-docs.sh           # 세션 종료 때 plans, worklog 저장소를 커밋하고 push
+│   └── environment-path.sh    # rules/common/environments.md의 경로 값을 읽는 함수
 ├── rules/
 │   ├── common/                # 항상 로드: working, response, memory, environments
 │   ├── py/                    # *.py, *.pyi를 다룰 때만 로드
@@ -22,9 +24,10 @@ claude-sync
     ├── dev-mode/              # 진입점
     │   ├── SKILL.md           # 작업 종류 판단, playbook 선택, 자율성 규칙
     │   ├── worker-rules.md    # 서브에이전트가 처음에 읽을 규칙
+    │   ├── plans.md           # 계획 문서의 위치, 찾는 순서, 세 문서 형식, 결정 기록
     │   └── playbooks/
     │       ├── starting-work.md     # worktree 만들기, base 브랜치를 묻고 추천
-    │       ├── task-analysis.md     # 노션 등 task 링크 분석, 규모 판단, 계획 문서
+    │       ├── task-analysis.md     # 노션 등 task 링크 분석, 유형과 규모, PR 구조, 계획 문서 승인
     │       ├── planning-with-dev.md # 기획과 개발을 함께 하는 작업
     │       ├── feature.md           # 영향 추적, 데이터 형태, 병렬화 체크포인트, 검증
     │       ├── bug-fix.md           # 재현, 원인 이분 탐색, 회귀 테스트, focused-fix 예외
@@ -36,11 +39,15 @@ claude-sync
     ├── how/                   # 코드가 어떻게 동작하는지 설명
     ├── why/                   # 커밋과 PR 기록으로 왜 그렇게 되었는지 답함
     ├── architect/             # 코드 전에 타입, 시그니처, 모듈 경계를 잡음
-    └── tdd/                   # 실패하는 테스트 먼저, RED와 GREEN 확인
+    ├── tdd/                   # 실패하는 테스트 먼저, RED와 GREEN 확인
+    └── save-docs/             # save-docs.sh를 수동으로 실행(/save-docs)
 ```
 
 - git 작업(worktree, push, PR)은 별도 스킬로 두지 않고 `starting-work`, `opening-a-pr`, `finishing-work` playbook에 넣는다. 작업 playbook이 시작과 끝에서 이 playbook들을 부른다.
 - 회사마다 다른 규칙(브랜치 컨벤션, 공유 QA DB 마이그레이션 규칙 등)은 이 저장소가 아니라 해당 저장소의 CLAUDE.md, AGENTS.md에 둔다.
+- 계획 문서는 `task-analysis`가 `dev-mode/plans.md`의 형식(requirements.md, design.md, tasks.md)으로 쓰고, 승인받은 뒤 구현으로 넘어간다.
+- 기기마다 다른 경로(`PLANS_PATH`, `WORKLOG_PATH` 등)는 `rules/common/environments.md`에 둔다. 스킬과 훅이 이 값을 읽고, 훅은 `environment-path.sh`로 읽는다.
+- `save-docs.sh`는 세션이 끝날 때 plans와 worklog 저장소를 커밋하고 push한다. 오프라인이거나 충돌해도 세션을 막지 않는다.
 
 ## 작업 흐름의 갈림길
 

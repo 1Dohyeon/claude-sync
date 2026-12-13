@@ -10,7 +10,7 @@ PR 대상이 base와 다를 때만 다시 묻고, push와 PR 생성은 묻지 �
 
 ## 2. PR 대상을 정한다
 
-- 계획 문서에 적힌 PR 대상을 쓴다. 계획 문서가 없으면 [starting-work](starting-work.md)의 3단계처럼 근거를 모아 추천과 함께 묻는다.
+- 계획 문서를 [plans.md](../plans.md)의 "찾는 순서"로 찾아, `requirements.md` 브랜치 줄의 PR 대상을 쓴다. 계획 문서가 없으면 [starting-work](starting-work.md)의 3단계처럼 근거를 모아 추천과 함께 묻는다.
 - PR 대상이 base와 같으면 묻지 않는다.
 - PR 대상이 base와 다르면(stacked PR 등) 지금 다시 묻는다. 아래 근거로 추천을 함께 낸다.
   - 부모 브랜치가 아직 원격에 있는지(`git ls-remote --heads origin <부모>`)

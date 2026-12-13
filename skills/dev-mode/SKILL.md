@@ -20,6 +20,7 @@ description: '코드 작성·수정, 버그 수정, 기능 추가, PR 올리기,
 
 | 상황 | playbook |
 | --- | --- |
+| 노션 task 링크를 받음, 요청 분석, 설계, 계획 세우기 | [task-analysis](playbooks/task-analysis.md) |
 | 새 작업을 시작해 작업 브랜치와 worktree가 필요하다 | [starting-work](playbooks/starting-work.md) |
 | 새 기능을 만든다, "기능 추가해줘" | [feature](playbooks/feature.md) |
 | 버그를 고친다, "이 버그 고쳐줘" | [bug-fix](playbooks/bug-fix.md) |
@@ -36,7 +37,7 @@ description: '코드 작성·수정, 버그 수정, 기능 추가, PR 올리기,
 
 1. 시작: 작업 브랜치가 아니면 [starting-work](playbooks/starting-work.md)로 worktree를 만든다. 이미 작업 브랜치의 worktree에 있으면 그대로 쓴다.
 2. 이해와 계획: 목표와 그것을 이루는 가장 작은 변경을 한두 문장으로 정리하고, 계획을 사용자에게 보여 승인받는다. 아래 "작은 작업"에 해당하면 승인 없이 알리고 진행한다.
-   - 계획 문서는 `$PLANS_PATH/{owner}/{repo}/{branch}/`에 둔다. 앱이나 훅이 계획 문서 위치를 안내하면 그 위치를 쓴다. `PLANS_PATH`의 값은 [`rules/common/environments.md`](../../rules/common/environments.md)에 있다.
+   - 계획 문서의 위치, 형식, 찾는 순서는 [plans.md](plans.md)를 따른다. 기본 위치는 `$PLANS_PATH/{owner}/{repo}/{branch}/`이고, 앱이나 훅이 위치를 안내하면 그 위치를 쓴다.
    - 여러 단계로 나뉘는 작업은 단계마다 확인할 방법(명령, 테스트, 실제 동작)이 끝에 붙도록 나눈다.
 3. 위임: 단계마다 worker에 구현을 맡긴다. 아래 "worker에 맡기기"를 따른다.
 4. 리뷰와 검증: worker가 돌아오면 diff를 직접 읽고, 아래 "검증"대로 확인한다. 고칠 것이 있으면 다시 worker에 맡긴다.

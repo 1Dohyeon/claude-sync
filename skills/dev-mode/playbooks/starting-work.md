@@ -71,9 +71,9 @@ git -C <dir> status -sb
 
 ## 5. 계획 문서 폴더를 정한다
 
-- `$PLANS_PATH/{owner}/{repo}/{branch}/`를 이 작업의 계획 문서 폴더로 쓴다. 앱이나 훅이 계획 문서 위치를 안내하면 그 위치를 쓴다.
-- 폴더 안 계획 문서 첫머리에 base 브랜치와 PR 대상 브랜치를 적는다.
-  - 사유: 세션이 바뀌어도 [opening-a-pr](opening-a-pr.md)이 PR 대상을 다시 묻지 않고 찾을 수 있다.
+- [task-analysis](task-analysis.md)에서 계획 문서를 이미 만들었으면 그 폴더를 쓴다.
+- 없으면 [plans.md](../plans.md)의 "위치 정하기"로 이 작업의 계획 문서 폴더를 정한다.
+- `requirements.md`의 브랜치 줄에 base 브랜치와 PR 대상 브랜치를 적는다. 형식은 [plans.md](../plans.md)의 "requirements.md"에 있다.
 
 ## 6. 보고
 

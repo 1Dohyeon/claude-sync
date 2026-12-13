@@ -43,18 +43,7 @@ git -C <main> worktree list --porcelain
 
 ## 3. 계획 문서를 done으로 옮긴다
 
-- `$PLANS_PATH/{owner}/{repo}/{branch}/`를 `$PLANS_PATH/done/{owner}/{repo}/{branch}/YYYYMMDDHHmm/`로 옮긴다. `PLANS_PATH`의 값은 [`rules/common/environments.md`](../../../rules/common/environments.md)에 있다.
-  - `YYYYMMDDHHmm`은 지금 시각(로컬 시간, `date +%Y%m%d%H%M`)이다.
-  - 사유: 같은 브랜치 이름으로 여러 번 끝낸 작업이 시각 폴더로 나뉜다.
-- 옮긴 뒤 plans 저장소에서 커밋하고 push한다.
-
-```sh
-git -C "$PLANS_PATH" add -A
-git -C "$PLANS_PATH" commit -m "done: {owner}/{repo}/{branch}"
-git -C "$PLANS_PATH" push
-```
-
-- 앱이나 훅이 안내한 위치에 둔 계획 문서는 그 안내의 완료 규칙을 따른다.
+- 계획 문서를 [plans.md](../plans.md)의 "찾는 순서" 1\~4번으로 찾고, "완료"대로 정리한다(`$PLANS_PATH/done/{owner}/{repo}/{branch}/YYYYMMDDHHmm/`로 옮기기, plans 저장소 커밋과 push, 앱이나 훅이 안내한 위치의 완료 규칙).
 - 계획 문서 폴더를 찾지 못했으면 "찾지 못했다"고 보고에 적고 다음 단계로 간다.
 - plans 저장소의 커밋이나 push가 실패하면 오류 원문을 보고에 적고, 4단계는 그대로 진행한다.
 
