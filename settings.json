@@ -315,7 +315,6 @@
       }
     ]
   },
-  "outputStyle": "fluent-korean",
   "autoUpdatesChannel": "latest",
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,

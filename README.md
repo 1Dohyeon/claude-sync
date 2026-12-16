@@ -18,7 +18,7 @@ https://github.com/1Dohyeon/claude-sync 읽고 설치해줘
 
 ```s
 ~/.claude/                                                    # 실제 폴더
-├── agents/ commands/ hooks/ rules/ skills/ templates/        # → claude-sync로 심링크
+├── agents/ hooks/ rules/ skills/ templates/                  # → claude-sync로 심링크
 ├── CLAUDE.md  settings.json                                  # → claude-sync로 심링크
 ├── CLAUDE.local.md  settings.local.json                      # → claude-sync로 심링크 (gitignore 대상)
 └── sessions/ projects/ plugins/ history.jsonl ...            # Claude Code 런타임, git이 모름
@@ -40,7 +40,6 @@ claude-sync/               # 설정 저장소
 ├── templates/             # 문서 작성 시 참고할 템플릿
 ├── hooks/                 # settings.json에 등록된 훅 스크립트
 ├── agents/                # 커스텀 서브에이전트 정의
-├── commands/              # 커스텀 슬래시 커맨드
 ├── CLAUDE.md              # Claude 응답·행동 규칙
 ├── settings.json          # Claude Code 앱 설정: 테마·권한·훅 등록 등
 ├── CLAUDE.local.md        # 기기 전용 규칙      ┐ gitignore: 커밋 안 됨,
