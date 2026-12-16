@@ -3,7 +3,7 @@
 #   - SessionEnd 훅으로 자동 실행
 #   - /save-docs 스킬로 수동 실행
 #   - 인자로 plans 또는 worklog를 주면 그 저장소만 저장한다.
-# 저장소 위치는 rules/common/environments.md의 PLANS_PATH, WORKLOG_PATH 값을 environment-path.sh로 읽는다.
+# 저장소 위치는 저장소 루트 .env(없으면 .env.example)의 PLANS_PATH, WORKLOG_PATH 값을 environment-path.sh로 읽는다.
 # 목적: 문서 유실 방지 + 크로스머신 이어작업.
 # 원칙(반드시 지킴): 변경 없으면 통과 / 오프라인·충돌·에러여도 세션을 절대 막지 않음.
 
