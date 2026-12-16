@@ -38,7 +38,7 @@ gh pr list --state merged --limit 20 --json baseRefName --jq '.[].baseRefName' |
 ### 위치
 
 - 앱(belloga 등)이나 훅이 worktree 위치나 만드는 도구를 안내하면 그것을 따른다.
-- 안내가 없으면 `$WORKTREES_PATH/{owner}/{repo}/{branch}/`에 둔다. `WORKTREES_PATH`의 값은 저장소 루트 `.env`(없으면 `.env.example`)에 있고, 세션 시작 때 SessionStart 훅이 컨텍스트와 환경 변수로 넣는다.
+- 안내가 없으면 `$WORKTREES_PATH/{owner}/{repo}/{branch}/`에 둔다. `WORKTREES_PATH`의 값은 저장소 루트 `.env`(없으면 `.env.example`)에 있고, 세션 시작 때 SessionStart 훅이 컨텍스트와 환경 변수로 넣는다. 명령에 경로를 쓸 때는 환경 변수(`$WORKTREES_PATH`)에 기대지 않고 컨텍스트에 주입된 실제 경로를 넣는다. 셸에 따라(예: Windows PowerShell) 환경 변수가 비어 있을 수 있다.
 - `{owner}`, `{repo}`는 `git -C <main> remote get-url origin`에서 얻는다. 브랜치 이름의 `/`는 폴더 계층이 된다.
 
 ### 만들기
