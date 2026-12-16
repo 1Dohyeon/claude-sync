@@ -10,7 +10,7 @@
 | 순위 | 위치 | 경로 |
 | --- | --- | --- |
 | 1 | 앱이나 훅이 안내하는 위치 | 세션을 연 앱(belloga 등)이나 훅(세션 시작 안내)이 안내하는 경로. 형식도 그 안내를 따른다 |
-| 2 | 기본 위치 | `$PLANS_PATH/{owner}/{repo}/{branch}/`. `PLANS_PATH`의 값은 [`rules/common/environments.md`](../../rules/common/environments.md)에 있다 |
+| 2 | 기본 위치 | `$PLANS_PATH/{owner}/{repo}/{branch}/`. `PLANS_PATH`의 값은 저장소 루트 `.env`(없으면 `.env.example`)에 있고, 세션 시작 때 SessionStart 훅이 컨텍스트와 환경 변수로 넣는다 |
 | 3 | 저장소 문서가 지정한 위치 | 저장소의 `CLAUDE.md`, `AGENTS.md`, `README.md`, `.claude/`가 지정한 경로. 이 네 곳만 읽고 그 밖은 찾지 않는다. 형식도 그 문서를 따른다 |
 | 4 | 대화로 계획 | 시스템 프롬프트에 적힌 scratchpad 경로 아래에 쓴다. 세션을 끝내면 이어받을 수 없다 |
 

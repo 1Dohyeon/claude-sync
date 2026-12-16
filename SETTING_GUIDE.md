@@ -100,10 +100,13 @@ ls -l "$HOME/.claude"
 ```sh
 [ -e "$SYNC/CLAUDE.local.md" ] || : > "$SYNC/CLAUDE.local.md"
 [ -e "$SYNC/settings.local.json" ] || printf '{}\n' > "$SYNC/settings.local.json"
-git -C "$SYNC" check-ignore -v CLAUDE.local.md settings.local.json
+[ -e "$SYNC/.env" ] || cp "$SYNC/.env.example" "$SYNC/.env"
+git -C "$SYNC" check-ignore -v CLAUDE.local.md settings.local.json .env
 ```
 
-출력이 없으면 `.gitignore`나 파일명이 맞지 않는 것이므로 사용자에게 알린다.
+세 파일마다 한 줄씩 나와야 한다. 빠진 파일이 있으면 `.gitignore`나 파일명이 맞지 않는 것이므로 사용자에게 알린다.
+
+`.env`에는 기기마다 다른 경로(`PLANS_PATH`, `WORKTREES_PATH`, `WORKLOG_PATH`)를 적는다. `.env`를 방금 만들었으면 각 값의 쓰임과 `.env.example`의 기본값을 보이고, 이 기기에서 쓸 경로를 하나씩 묻는다. 답을 받은 값만 `KEY=값` 줄의 `=` 뒤에 적고, 기본값을 쓰겠다고 하면 그대로 둔다. **경로를 추측해서 적지 않는다.** `.env`가 이미 있었으면 고치지 않고 지금 값을 보고한다. 값은 새 세션부터 SessionStart 훅이 읽는다.
 
 ## 4. 링크 생성
 
@@ -201,4 +204,4 @@ find "$HOME/.claude" -maxdepth 1 -type l -exec test ! -e {} \; -print
 
 - 4단계 시점 승인 프롬프트는 정상 (settings.json 연결 전이라 allowlist 없음)
 - `deny`로 명령이 막히면 우회하지 말고 중단, 안내: `mv ~/.claude/settings.json ~/.claude/settings.json.before-sync`
-- `git clean -dfx`는 `CLAUDE.local.md`·`settings.local.json`을 지움. `mods/*/.claude-plugin/types/`와 `skills/synced/`도 함께 지워짐
+- `git clean -dfx`는 `CLAUDE.local.md`·`settings.local.json`·`.env`를 지움. `mods/*/.claude-plugin/types/`와 `skills/synced/`도 함께 지워짐

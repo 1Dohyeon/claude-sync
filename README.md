@@ -7,15 +7,17 @@
 ```
 claude-sync
 ├── CLAUDE.md                  # 최소한만: 답변 언어, "개발 작업은 dev-mode 스킬로" 한 줄
-├── settings.json              # 권한, 훅 등록(PreToolUse, SessionEnd)
+├── settings.json              # 권한, 훅 등록(PreToolUse, SessionStart, SessionEnd)
 ├── .gitignore
+├── .env.example               # 기기별 경로 값의 기본값. .env(gitignore)로 복사해 이 기기 값을 적음
 ├── hooks/
 │   ├── push-guard.sh          # 현재 브랜치와 push 대상 브랜치 이름이 다르면 차단
 │   ├── md-no-em-dash.sh       # md 파일에 엠대시를 쓰지 못하게 차단
 │   ├── save-docs.sh           # 세션 종료 때 plans, worklog 저장소를 커밋하고 push
-│   └── environment-path.sh    # rules/common/environments.md의 경로 값을 읽는 함수
+│   ├── env-context.sh         # 세션 시작 때 경로 값을 컨텍스트와 환경 변수로 넣음
+│   └── environment-path.sh    # .env(없으면 .env.example)의 경로 값을 읽는 함수
 ├── rules/
-│   ├── common/                # 항상 로드: working, response, memory, environments
+│   ├── common/                # 항상 로드: working, response, memory
 │   ├── py/                    # *.py, *.pyi를 다룰 때만 로드
 │   └── ts/                    # *.ts, *.tsx, *.js, *.jsx를 다룰 때만 로드
 ├── agents/
@@ -49,7 +51,7 @@ claude-sync
 - git 작업(worktree, push, PR)은 별도 스킬로 두지 않고 `starting-work`, `opening-a-pr`, `finishing-work` playbook에 넣는다. 작업 playbook이 시작과 끝에서 이 playbook들을 부른다.
 - 회사마다 다른 규칙(브랜치 컨벤션, 공유 QA DB 마이그레이션 규칙 등)은 이 저장소가 아니라 해당 저장소의 CLAUDE.md, AGENTS.md에 둔다.
 - 계획 문서는 `task-analysis`가 `dev-mode/plans.md`의 형식(requirements.md, design.md, tasks.md)으로 쓰고, 승인받은 뒤 구현으로 넘어간다.
-- 기기마다 다른 경로(`PLANS_PATH`, `WORKLOG_PATH` 등)는 `rules/common/environments.md`에 둔다. 스킬과 훅이 이 값을 읽고, 훅은 `environment-path.sh`로 읽는다.
+- 기기마다 다른 경로(`PLANS_PATH`, `WORKTREES_PATH`, `WORKLOG_PATH`)는 저장소 루트 `.env`(gitignore)에 두고, 값이 없으면 커밋된 `.env.example`의 기본값을 쓴다. 훅은 `environment-path.sh`로 이 값을 읽는다. 스킬은 세션 시작 때 `env-context.sh`(SessionStart 훅)가 컨텍스트와 환경 변수로 넣어 준 값을 쓴다.
 - `save-docs.sh`는 세션이 끝날 때 plans와 worklog 저장소를 커밋하고 push한다. 오프라인이거나 충돌해도 세션을 막지 않는다.
 
 ## 작업 흐름의 갈림길
