@@ -1,5 +1,15 @@
 # claude-sync v2.0
 
+## Install
+
+Claude에게 아래 한 줄을 그대로 전달합니다.
+
+```
+https://github.com/1Dohyeon/claude-sync 읽고 설치해줘
+```
+
+설치 절차는 Claude가 [SETTING_GUIDE.md](SETTING_GUIDE.md)를 따라 진행합니다.
+
 ## 구조
 
 진입점 스킬 하나가 작업 종류를 판단해 playbook을 고르고, playbook이 필요할 때 도구 스킬을 읽는다.
