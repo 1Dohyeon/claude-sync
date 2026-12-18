@@ -23,6 +23,7 @@ claude-sync
 ├── hooks/
 │   ├── push-guard.sh          # 현재 브랜치와 push 대상 브랜치 이름이 다르면 차단
 │   ├── md-no-em-dash.sh       # md 파일에 엠대시를 쓰지 못하게 차단
+│   ├── notion-no-mention.sh   # Notion 호출에 사람 멘션이 있으면 막음
 │   ├── save-docs.sh           # 세션 종료 때 plans, worklog 저장소를 커밋하고 push
 │   ├── env-context.sh         # 세션 시작 때 경로 값을 컨텍스트와 환경 변수로 넣음
 │   └── environment-path.sh    # .env(없으면 .env.example)의 경로 값을 읽는 함수

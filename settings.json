@@ -1,4 +1,9 @@
 {
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
   "permissions": {
     "allow": [
       "Bash(git add:*)",
@@ -36,6 +41,17 @@
             "command": "sh \"$HOME/.claude/hooks/push-guard.sh\"",
             "timeout": 10,
             "statusMessage": "push 대상 검사"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*[Nn]otion.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$HOME/.claude/hooks/notion-no-mention.sh\"",
+            "timeout": 10,
+            "statusMessage": "Notion 멘션 검사"
           }
         ]
       }
