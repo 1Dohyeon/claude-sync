@@ -16,7 +16,7 @@ https://github.com/1Dohyeon/claude-sync 읽고 설치해줘
 
 ```
 claude-sync
-├── CLAUDE.md                  # 최소한만: 답변 언어, "개발 작업은 dev-mode 스킬로" 한 줄
+├── CLAUDE.md                  # 최소한만: 답변 언어, "개발 작업은 work-mode 스킬로" 한 줄
 ├── settings.json              # 권한, 훅 등록(PreToolUse, SessionStart, SessionEnd)
 ├── .gitignore
 ├── .env.example               # 기기별 경로 값의 기본값. .env(gitignore)로 복사해 이 기기 값을 적음
@@ -37,7 +37,7 @@ claude-sync
 │   └── context-band/          # 컨텍스트 사용량 막대 mod
 ├── templates/                 # 계획 문서 틀: requirements.md, design.md, tasks.md
 └── skills/
-    ├── dev-mode/              # 진입점
+    ├── work-mode/             # 진입점
     │   ├── SKILL.md           # 작업 종류 판단, playbook 선택, 자율성 규칙
     │   ├── worker-rules.md    # 서브에이전트가 처음에 읽을 규칙
     │   ├── plans.md           # 계획 문서의 위치, 찾는 순서, 세 문서 형식, 결정 기록
@@ -54,7 +54,6 @@ claude-sync
     │       └── finishing-work.md    # "done 처리해줘": plans done 처리, worktree 정리
     ├── how/                   # 코드가 어떻게 동작하는지 설명
     ├── why/                   # 커밋과 PR 기록으로 왜 그렇게 되었는지 답함
-    ├── architect/             # 코드 전에 타입, 시그니처, 모듈 경계를 잡음
     ├── tdd/                   # 실패하는 테스트 먼저, RED와 GREEN 확인
     └── save-docs/             # save-docs.sh를 수동으로 실행(/save-docs)
 ```
