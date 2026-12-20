@@ -6,6 +6,7 @@
 
 - standard이면 계획 폴더의 tasks.md, requirements.md, design.md, adr.md, adr.dev.md를 읽고 그대로 따른다.
 - standard가 아니면 앞 단계에서 들고 있는 번호 붙은 요구 목록(확인 기준, 바뀌면 안 되는 동작 포함)을 계획으로 쓴다.
+- standard가 아니면 tasks.md, requirements.md, adr.md, adr.dev.md가 없다. 아래에서 이 문서들을 쓰라는 곳은 요구 목록으로 대신하고, 작업 단위는 요구 하나로, 진행 중에 정한 것은 보고에 적는다.
 
 ## 2. 작업 공간을 정한다
 
