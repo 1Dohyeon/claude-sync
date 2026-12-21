@@ -4,6 +4,7 @@
     "pr": "",
     "sessionUrl": false
   },
+  "autoCompactWindow": 600000,
   "permissions": {
     "allow": [
       "Bash(git add:*)",
