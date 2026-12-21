@@ -72,7 +72,7 @@ sha256sum <main-dir>/<f> <dir>/<f>
 | 변경되거나 스테이징된 파일 | 멈춘다 |
 | `## <branch>`(upstream 없음) 또는 `origin/<branch>: gone` | 아래 반영 확인으로 간다 |
 
-- `git -C <dir> stash list`가 비어 있어야 한다.
+- `git -C <dir> stash list`에 그 브랜치의 항목(`WIP on <branch>:`, `On <branch>:`)이 없어야 한다. stash는 모든 worktree가 함께 쓴다.
 - 반영 확인: 원격 사본이 없으면 베이스에 반영됐는지가 지워도 되는 근거다.
   - `git -C <dir> branch --merged origin/<base>`에 있으면 반영됨이다.
   - 없으면 `git -C <dir> cherry origin/<base> <branch>`를 보고, 모든 줄이 `-`면 반영됨이다. 사유: 머지 전에 리베이스하는 저장소에서는 `--merged`에 걸리지 않는다.
