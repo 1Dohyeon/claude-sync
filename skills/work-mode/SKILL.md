@@ -14,7 +14,7 @@ description: '개발 작업을 시작할 때 사용한다. 사용자가 건넨 �
 - 전달한 문서가 이미 개발 계획 문서이면 1번과 2번을 건너뛰고 3번으로 간다. requirements.md, design.md, tasks.md 형식이 아니면 standard로 보고, 브랜치와 베이스가 적혀 있지 않으면 추천과 함께 묻는다.
 - 아래 순서로 읽고 진행한다.
   1. [understand-requests.md](playbooks/understand-requests.md): 요청 문서를 읽고, 작업 규모를 파악하고, 사용자에게 어떻게 답할지 알려 준다.
-  2. 규모가 standard이면 [make-dev-plans.md](playbooks/make-dev-plans.md): 요청 문서를 바탕으로 개발 계획 문서를 수립하고 저장한다.
+  2. 규모가 standard이면 [make-dev-plans.md](playbooks/make-dev-plans.md): 요청 문서나 기획한 내용을 바탕으로 개발 계획 문서를 수립하고 저장한다.
   3. [develop.md](playbooks/develop.md): 개발 계획을 확인하고, 개발을 진행하고, 검증하고, 보고한다.
   4. 사용자가 done 처리를 요청하면 [finish-working.md](playbooks/finish-working.md): 계획 문서를 done으로 옮겨 저장하고, worktree와 로컬 브랜치를 정리한다.
 
