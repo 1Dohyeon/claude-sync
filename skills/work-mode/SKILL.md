@@ -21,13 +21,10 @@ description: '개발 작업을 시작할 때 사용한다. 사용자가 건넨 �
 ## FLOW 2. 대화로 기획하고, 개발을 진행한다.
 
 - 진입점: 사용자가 요청 문서 없이 "~ 기능 추가 및 수정하고 싶어", "~ 기능 개발해줘"라고 요청한다.
-- planning으로 정한 기획이 문서(노션, md 등)로 나왔으면 2번으로 가고, 대화로만 정해졌으면 2번을 건너뛰고 3번으로 간다. 규모가 standard가 아니면 3번을 건너뛰고 4번으로 간다.
 - 아래 순서로 읽고 진행한다.
-  1. [planning.md](playbooks/planning.md): 사용자와 요청을 구체화하고, 빠진 부분을 채운다.
-  2. 기획 문서가 산출물로 나왔으면 [understand-requests.md](playbooks/understand-requests.md): 그 기획 문서를 요청 문서로 읽고, 작업 규모를 파악하고, 사용자에게 어떻게 답할지 알려 준다.
-  3. 규모가 standard이면 [make-dev-plans.md](playbooks/make-dev-plans.md): 정리한 요구를 바탕으로 개발 계획 문서를 수립하고 저장한다.
-  4. [develop.md](playbooks/develop.md): 개발 계획을 확인하고, 개발을 진행하고, 검증하고, 보고한다.
-  5. 사용자가 done 처리를 요청하면 [finish-working.md](playbooks/finish-working.md): 계획 문서를 done으로 옮겨 저장하고, worktree와 로컬 브랜치를 정리한다.
+  1. [planning.md](playbooks/planning.md): 사용자와 요청을 구체화하고, 빠진 부분을 채운다. 사용자가 기획만 부탁했으면 여기서 멈춘다.
+  2. planning에서 종류와 규모를 받지 않았으면, 정리한 요구와 작업 폴더 경로를 scope-checker 서브에이전트에게 주고 종류와 규모(standard인지)를 받아 사용자에게 보여 준다.
+  3. FLOW 1의 2번부터 진행한다.
 
 ## FLOW 3. 올라온 PR을 리뷰한다
 
