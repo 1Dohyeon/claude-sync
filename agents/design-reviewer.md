@@ -3,7 +3,7 @@ name: design-reviewer
 description: "코드 변경이 이 저장소의 구조와 컨벤션(코드의 자리, 의존 방향, 책임 분리, 이미 있는 것의 재구현, 지금 필요 없는 일반화, 저장소가 적어 둔 규칙)에 맞는지만 리뷰하고, 동작 오류, 요구 충족, 테스트는 보지 않는다."
 tools: Read, Grep, Glob, Bash
 model: sonnet
-effort: medium
+effort: low
 maxTurns: 35
 ---
 

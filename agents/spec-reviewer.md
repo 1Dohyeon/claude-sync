@@ -3,7 +3,7 @@ name: spec-reviewer
 description: "코드 변경이 요구사항을 구현했는지, 바뀌면 안 되는 동작을 지켰는지, 테스트가 그것을 실제로 확인하는지만 리뷰하고, 동작 오류, 구조, 컨벤션은 보지 않는다."
 tools: Read, Grep, Glob, Bash
 model: sonnet
-effort: medium
+effort: low
 maxTurns: 35
 ---
 
