@@ -7,7 +7,7 @@
   "model": "opus",
   "modelSettings": {
     "claude-opus-5-6": { "effortLevel": "medium" },
-    "claude-sonnet-5-6": { "effortLevel": "low" }
+    "claude-sonnet-5-6": { "effortLevel": "medium" }
   },
   "autoCompactWindow": 600000,
   "permissions": {
